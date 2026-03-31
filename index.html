@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musk Quotes | 马斯克语录</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@600;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-card: #161616;
+      --bg-card-hover: #1c1c1c;
+      --text-primary: #ffffff;
+      --text-secondary: #71767b;
+      --accent-blue: #1d9bf0;
+      --accent-gold: #ffd700;
+      --border-color: #2f3336;
+      --spacing-unit: 8px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Source Sans Pro', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 24px;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent-blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .date-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .date-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .date-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-blue);
+    }
+
+    .current-date {
+      font-size: 16px;
+      font-weight: 600;
+      min-width: 180px;
+      text-align: center;
+    }
+
+    .refresh-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent-blue);
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .refresh-btn:hover {
+      background: rgba(29, 155, 240, 0.1);
+    }
+
+    .refresh-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .refresh-btn.spinning svg {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 24px 48px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-card) 0%, #1a1a1a 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 48px;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    .hero::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 200px;
+      color: var(--accent-blue);
+      opacity: 0.05;
+      line-height: 1;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: var(--accent-blue);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .hero-quote {
+      font-family: 'Merriweather', serif;
+      font-size: 28px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .hero-source {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .source-icon {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .hero-actions {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+    }
+
+    .copy-btn {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-blue);
+    }
+
+    .copy-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Date Section */
+    .date-section {
+      margin-bottom: 32px;
+    }
+
+    .date-header {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .date-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    /* Quotes Grid */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .quote-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s ease;
+      animation: fadeInUp 0.5s ease backwards;
+      position: relative;
+    }
+
+    .quote-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-blue);
+      box-shadow: 0 8px 32px rgba(29, 155, 240, 0.1);
+    }
+
+    .quote-card.highlight {
+      border-left: 3px solid var(--accent-gold);
+    }
+
+    .quote-card.highlight::after {
+      content: '★ 金句';
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 215, 0, 0.1);
+      color: var(--accent-gold);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .quote-content {
+      font-family: 'Merriweather', serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .quote-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quote-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .quote-source {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      background: rgba(29, 155, 240, 0.1);
+      border-radius: 4px;
+      color: var(--accent-blue);
+    }
+
+    .quote-topics {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .topic-tag {
+      padding: 2px 8px;
+      background: var(--bg-primary);
+      border-radius: 4px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .quote-copy {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .quote-copy:hover {
+      color: var(--accent-blue);
+      background: rgba(29, 155, 240, 0.1);
+    }
+
+    .quote-copy svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 80px 24px;
+      color: var(--text-secondary);
+    }
+
+    .empty-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    .empty-text {
+      font-size: 16px;
+    }
+
+    /* Loading Skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 8px;
+    }
+
+    .skeleton-card {
+      height: 200px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .update-time {
+      margin-top: 8px;
+      opacity: 0.7;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--bg-card);
+      border: 1px solid var(--accent-blue);
+      color: var(--text-primary);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .date-nav {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 32px 24px;
+      }
+
+      .hero-quote {
+        font-size: 20px;
+      }
+
+      .hero-actions {
+        position: static;
+        margin-top: 24px;
+      }
+
+      .quotes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding-top: 160px;
+      }
+    }
+
+    /* Calendar Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .calendar-modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 320px;
+      width: 90%;
+      transform: scale(0.9);
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay.show .calendar-modal {
+      transform: scale(1);
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .calendar-title {
+      font-weight: 600;
+    }
+
+    .calendar-close {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .calendar-day-name {
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 8px 0;
+    }
+
+    .calendar-day {
+      padding: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .calendar-day:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .calendar-day.disabled {
+      color: var(--text-secondary);
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .calendar-day.today {
+      background: var(--accent-blue);
+      color: white;
+    }
+
+    .calendar-day.selected {
+      border: 1px solid var(--accent-blue);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">𝕏</div>
+        <span>Musk Quotes</span>
+      </div>
+      <div class="date-nav">
+        <button class="date-btn" id="prevDay">← 前一天</button>
+        <button class="date-btn" id="todayBtn">今天</button>
+        <span class="current-date" id="currentDate">2026年3月31日</span>
+        <button class="date-btn" id="nextDay">后一天 →</button>
+        <button class="date-btn" id="calendarBtn">📅</button>
+        <button class="refresh-btn" id="refreshBtn" title="刷新数据">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 4v6h-6M1 20v-6h6"/>
+            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="heroSection">
+      <span class="hero-label">今日金句</span>
+      <div class="hero-quote" id="heroQuote">加载中...</div>
+      <div class="hero-meta">
+        <span class="hero-source" id="heroSource">
+          <svg class="source-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span id="heroSourceText">Twitter</span>
+        </span>
+        <span id="heroTime">--:--</span>
+      </div>
+      <div class="hero-actions">
+        <button class="copy-btn" id="heroCopyBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+          </svg>
+          复制
+        </button>
+      </div>
+    </section>
+
+    <section class="date-section" id="quotesSection">
+      <div class="date-header" id="quotesHeader">今日语录</div>
+      <div class="quotes-grid" id="quotesGrid">
+        <!-- Quote cards will be inserted here -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>数据来源：X/Twitter @elonmusk、访谈、播客、峰会演讲</p>
+    <p class="update-time" id="updateTime">最后更新：加载中...</p>
+  </footer>
+
+  <div class="toast" id="toast">已复制到剪贴板</div>
+
+  <div class="modal-overlay" id="calendarModal">
+    <div class="calendar-modal">
+      <div class="calendar-header">
+        <span class="calendar-title" id="calendarTitle">2026年3月</span>
+        <button class="calendar-close" id="calendarClose">×</button>
+      </div>
+      <div class="calendar-grid" id="calendarGrid">
+        <!-- Calendar days will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // App State
+    let currentDate = new Date();
+    let quotesData = {};
+    const MAX_DAYS = 30;
+
+    // DOM Elements
+    const heroSection = document.getElementById('heroSection');
+    const heroQuote = document.getElementById('heroQuote');
+    const heroSourceText = document.getElementById('heroSourceText');
+    const heroTime = document.getElementById('heroTime');
+    const heroCopyBtn = document.getElementById('heroCopyBtn');
+    const quotesGrid = document.getElementById('quotesGrid');
+    const quotesHeader = document.getElementById('quotesHeader');
+    const currentDateEl = document.getElementById('currentDate');
+    const updateTimeEl = document.getElementById('updateTime');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const toast = document.getElementById('toast');
+    const calendarModal = document.getElementById('calendarModal');
+
+    // Source Icons
+    const sourceIcons = {
+      twitter: '<svg class="source-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+      interview: '<svg class="source-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4 6h-4v2h4v2h-4v2h4v2H9V7h6v2z"/></svg>',
+      podcast: '<svg class="source-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>',
+      event: '<svg class="source-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>'
+    };
+
+    const sourceLabels = {
+      twitter: 'Twitter/X',
+      interview: '访谈',
+      podcast: '播客',
+      event: '演讲'
+    };
+
+    // Format date as YYYY-MM-DD
+    function formatDateKey(date) {
+      return date.toISOString().split('T')[0];
+    }
+
+    // Format date for display
+    function formatDateDisplay(date) {
+      const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+      return date.toLocaleDateString('zh-CN', options);
+    }
+
+    // Format date as Chinese
+    function formatDateChinese(date) {
+      const year = date.getFullYear();
+      const month = date.getMonth() + 1;
+      const day = date.getDate();
+      return `${year}年${month}月${day}日`;
+    }
+
+    // Check if date is within range
+    function isDateInRange(date) {
+      const now = new Date();
+      const minDate = new Date();
+      minDate.setDate(minDate.getDate() - MAX_DAYS);
+      return date >= minDate && date <= now;
+    }
+
+    // Show toast
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // Copy to clipboard
+    async function copyToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('已复制到剪贴板');
+      } catch (err) {
+        showToast('复制失败');
+      }
+    }
+
+    // Render calendar
+    function renderCalendar(date) {
+      const year = date.getFullYear();
+      const month = date.getMonth();
+      const today = new Date();
+      const calendarTitle = document.getElementById('calendarTitle');
+      const calendarGrid = document.getElementById('calendarGrid');
+
+      calendarTitle.textContent = `${year}年${month + 1}月`;
+
+      const dayNames = ['日', '一', '二', '三', '四', '五', '六'];
+      let html = dayNames.map(d => `<div class="calendar-day-name">${d}</div>`).join('');
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      // Previous month days
+      const prevMonthDays = new Date(year, month, 0).getDate();
+      for (let i = firstDay - 1; i >= 0; i--) {
+        html += `<div class="calendar-day disabled">${prevMonthDays - i}</div>`;
+      }
+
+      // Current month days
+      for (let i = 1; i <= daysInMonth; i++) {
+        const dayDate = new Date(year, month, i);
+        const dateKey = formatDateKey(dayDate);
+        const isToday = formatDateKey(today) === dateKey;
+        const isSelected = formatDateKey(currentDate) === dateKey;
+        const isValid = isDateInRange(dayDate);
+
+        let classes = 'calendar-day';
+        if (isToday) classes += ' today';
+        if (isSelected) classes += ' selected';
+        if (!isValid) classes += ' disabled';
+
+        html += `<div class="${classes}" data-date="${dateKey}" ${isValid ? '' : 'style="pointer-events:none"'}>${i}</div>`;
+      }
+
+      calendarGrid.innerHTML = html;
+
+      // Add click handlers
+      calendarGrid.querySelectorAll('.calendar-day:not(.disabled)').forEach(el => {
+        el.addEventListener('click', () => {
+          const newDate = new Date(el.dataset.date);
+          currentDate = newDate;
+          loadDataForDate(currentDate);
+          calendarModal.classList.remove('show');
+        });
+      });
+    }
+
+    // Generate mock data for demo
+    function generateMockData(dateKey) {
+      const baseQuotes = [
+        { content: "人工智能的未来主要在于视频理解和生成，因为光子是迄今为止带宽最高的通信方式。这些都是通用人工智能(AGI)的必备工具。", source: 'twitter', topics: ['AI', 'AGI'], is_highlight: true },
+        { content: "Model S与Model X完成其历史使命，正式停止接受新订单，弗里蒙特工厂产能将全面转向Optimus人形机器人。", source: 'twitter', topics: ['特斯拉', 'Optimus'], is_highlight: true },
+        { content: "2030年开始，人类将面临大规模失业，大部分专业技术岗位都会被AI取代。未来五年内，AI的智商可能会超过所有地球人。", source: 'twitter', topics: ['AI', '就业'], is_highlight: false },
+        { content: "我们或者建TERAFAB，否则就没有芯片。我们需要芯片，所以我们建TERAFAB。这是史上最宏大的芯片制造计划。", source: 'interview', topics: ['特斯拉', '芯片'], is_highlight: true },
+        { content: "人工智能芯片产量呈指数增长，但电力不足，影响了人工智能数据中心训练和部署人工智能模型的效率。", source: 'twitter', topics: ['AI', '电力'], is_highlight: false },
+        { content: "不锈钢在低温环境下强度更高，更能承受重返大气层的高温，而且成本远低于高端复合材料。", source: 'twitter', topics: ['SpaceX', '星舰'], is_highlight: false },
+        { content: "未来AI行业的瓶颈，将从'缺硅'彻底转向'缺电'。", source: 'interview', topics: ['AI', '能源'], is_highlight: true },
+        { content: "社会的竞争，并不需要你比所有人都强；绝大部分人，都非常懒惰，只要你稍微努力一点，就会超越60%的人。", source: 'twitter', topics: ['创业', '个人成长'], is_highlight: false }
+      ];
+
+      // Shuffle and pick some for the day
+      const shuffled = [...baseQuotes].sort(() => Math.random() - 0.5);
+      const count = Math.floor(Math.random() * 4) + 3; // 3-6 quotes per day
+
+      return shuffled.slice(0, count).map((q, i) => ({
+        id: `${dateKey}-${i}`,
+        ...q,
+        published_at: `${dateKey}T${String(Math.floor(Math.random() * 24)).padStart(2, '0')}:${String(Math.floor(Math.random() * 60)).padStart(2, '0')}:00Z`
+      }));
+    }
+
+    // Load data for specific date
+    async function loadDataForDate(date) {
+      const dateKey = formatDateKey(date);
+
+      // Show loading state
+      currentDateEl.textContent = formatDateChinese(date);
+      quotesHeader.textContent = dateKey === formatDateKey(new Date()) ? '今日语录' : formatDateChinese(date) + '语录';
+
+      // Check if we have cached data
+      if (!quotesData[dateKey]) {
+        // Simulate API call - in production, this would fetch from your backend
+        quotesData[dateKey] = generateMockData(dateKey);
+      }
+
+      const quotes = quotesData[dateKey];
+
+      // Render hero (highlight or first)
+      const heroQ = quotes.find(q => q.is_highlight) || quotes[0];
+      heroQuote.textContent = heroQ.content;
+      heroSourceText.textContent = sourceLabels[heroQ.source];
+      const heroDate = new Date(heroQ.published_at);
+      heroTime.textContent = heroDate.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+
+      heroCopyBtn.onclick = () => copyToClipboard(heroQ.content);
+
+      // Render quotes grid
+      const otherQuotes = quotes.filter(q => q !== heroQ);
+
+      if (otherQuotes.length === 0) {
+        quotesGrid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <p class="empty-text">当日暂无其他语录</p>
+          </div>
+        `;
+      } else {
+        quotesGrid.innerHTML = otherQuotes.map((q, i) => `
+          <div class="quote-card ${q.is_highlight ? 'highlight' : ''}" style="animation-delay: ${i * 0.1}s">
+            <div class="quote-content">${q.content}</div>
+            <div class="quote-footer">
+              <div class="quote-meta">
+                <span class="quote-source">
+                  ${sourceIcons[q.source]}
+                  ${sourceLabels[q.source]}
+                </span>
+                <span>${new Date(q.published_at).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}</span>
+              </div>
+              <div class="quote-topics">
+                ${q.topics.map(t => `<span class="topic-tag">${t}</span>`).join('')}
+              </div>
+              <button class="quote-copy" data-content="${q.content}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        // Add copy handlers
+        quotesGrid.querySelectorAll('.quote-copy').forEach(btn => {
+          btn.addEventListener('click', () => copyToClipboard(btn.dataset.content));
+        });
+      }
+
+      // Update time
+      updateTimeEl.textContent = `数据更新于 ${new Date().toLocaleTimeString('zh-CN')}`;
+    }
+
+    // Event Listeners
+    document.getElementById('prevDay').addEventListener('click', () => {
+      const newDate = new Date(currentDate);
+      newDate.setDate(newDate.getDate() - 1);
+      if (isDateInRange(newDate)) {
+        currentDate = newDate;
+        loadDataForDate(currentDate);
+      }
+    });
+
+    document.getElementById('nextDay').addEventListener('click', () => {
+      const newDate = new Date(currentDate);
+      newDate.setDate(newDate.getDate() + 1);
+      if (newDate <= new Date()) {
+        currentDate = newDate;
+        loadDataForDate(currentDate);
+      }
+    });
+
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      currentDate = new Date();
+      loadDataForDate(currentDate);
+    });
+
+    document.getElementById('calendarBtn').addEventListener('click', () => {
+      renderCalendar(currentDate);
+      calendarModal.classList.add('show');
+    });
+
+    document.getElementById('calendarClose').addEventListener('click', () => {
+      calendarModal.classList.remove('show');
+    });
+
+    calendarModal.addEventListener('click', (e) => {
+      if (e.target === calendarModal) {
+        calendarModal.classList.remove('show');
+      }
+    });
+
+    refreshBtn.addEventListener('click', () => {
+      refreshBtn.classList.add('spinning');
+      setTimeout(() => {
+        loadDataForDate(currentDate);
+        refreshBtn.classList.remove('spinning');
+        showToast('数据已刷新');
+      }, 1000);
+    });
+
+    // Initialize
+    loadDataForDate(currentDate);
+  </script>
+</body>
+</html>
